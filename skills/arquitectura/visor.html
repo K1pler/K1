@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagrama del proyecto</title>
+<style>
+:root{--f:#fff;--t:#1d2330;--s:#667085;--b:#d0d5dd;--c:#f5f6f8}
+@media(prefers-color-scheme:dark){:root{--f:#14171d;--t:#e8eaf0;--s:#9aa3b2;--b:#3a4150;--c:#1d222b}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--f);color:var(--t)}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--b)}
+h1{font-size:16px;margin:0 8px 0 0}h2{font-size:14px;margin:14px 0 6px}
+button,input{font:inherit;color:inherit;background:var(--c);border:1px solid var(--b);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}button[aria-pressed=true]{border-color:var(--t);font-weight:600}
+small{color:var(--s)}
+main{display:flex;flex-wrap:wrap;gap:16px;padding:16px}
+#mapa{position:relative;flex:3 1 520px;display:flex;gap:56px;overflow:auto;align-items:flex-start;padding-bottom:48px}
+#mapa svg{position:absolute;left:0;top:0;pointer-events:none}
+.capa{display:flex;flex-direction:column;gap:14px;min-width:150px;position:relative}
+.capa>b{color:var(--s);text-transform:uppercase;font-size:11px}
+.nodo{text-align:left;border-width:2px;position:relative}
+.nodo span{display:block;font-size:11px;font-weight:700}
+.nuevo{border-color:#1a7f37;color:inherit}.cambia{border-color:#c2410c}.afectado{border-color:#a16207;border-style:dashed}
+.actual{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb55}.pendiente{border-style:dotted}.hecho{border-color:#1a7f37}
+.tenue{opacity:.25}
+aside{flex:1 1 260px;background:var(--c);border-radius:8px;padding:12px;min-width:0;overflow-wrap:anywhere}
+ul,ol{padding-left:18px;margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo">Diagrama</h1>
+  <button id="bGeneral">General</button><button id="bTemporal">Cambio o creación en curso</button>
+  <input id="buscar" type="search" placeholder="Buscar módulo" aria-label="Buscar módulo">
+  <button id="limpiar">Vista general</button><small>● destino de la conexión</small><small id="fecha"></small>
+</header>
+<main><div id="mapa"></div><aside id="panel" aria-live="polite"></aside></main>
+<script src="datos.js"></script>
+<script src="temporal.js"></script>
+<script>
+(function () {
+  var D = window.DIAGRAMA || { nodos: [], enlaces: [] }, T = window.TEMPORAL || null;
+  var temporal = !!T, sel = null, nodos = [], enlaces = [];
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, texto, clase) { var e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
+  function lista(titulo, items, padre, tag) {
+    if (!items || !items.length) return;
+    padre.appendChild(el('h2', titulo));
+    var l = el(tag || 'ul'); items.forEach(function (i) { l.appendChild(el('li', i)); }); padre.appendChild(l);
+  }
+  function marca(id) { return temporal && T.marcas ? T.marcas[id] : null; }
+  function nombre(id) { var n = nodos.filter(function (x) { return x.id === id; })[0]; return n ? n.nombre : id; }
+  function vecinos(id) {
+    var v = {}; v[id] = 1;
+    enlaces.forEach(function (e) { if (e.de === id) v[e.a] = 1; if (e.a === id) v[e.de] = 1; });
+    return v;
+  }
+  function panel() {
+    var p = $('panel'); p.textContent = '';
+    if (sel) {
+      var n = nodos.filter(function (x) { return x.id === sel; })[0], m = marca(sel);
+      p.appendChild(el('h2', n.nombre)); p.appendChild(el('p', n.que));
+      if (m) p.appendChild(el('p', m.estado.toUpperCase() + ': ' + m.nota));
+      lista('Usa', enlaces.filter(function (e) { return e.de === sel; }).map(function (e) { return nombre(e.a) + (e.que ? ' · ' + e.que : ''); }), p);
+      lista('Lo usan', enlaces.filter(function (e) { return e.a === sel; }).map(function (e) { return nombre(e.de) + (e.que ? ' · ' + e.que : ''); }), p);
+      lista('Archivos', n.archivos, p);
+      return;
+    }
+    if (temporal) {
+      p.appendChild(el('h2', T.titulo || 'En curso'));
+      lista('Bloques', (T.bloques || []).map(function (b) { return b.nombre + ' (' + b.estado + ')'; }), p, 'ol');
+      lista('Marcado', Object.keys(T.marcas || {}).map(function (id) { return nombre(id) + ': ' + T.marcas[id].estado + ' · ' + T.marcas[id].nota; }), p);
+    } else {
+      p.appendChild(el('p', 'Pulsa un módulo para ver qué hace y con qué se relaciona.'));
+      (D.flujos || []).forEach(function (f) { lista('Flujo: ' + f.nombre, f.pasos, p, 'ol'); });
+      lista('A revisar', D.revisar, p);
+    }
+  }
+  function lineas() {
+    var mapa = $('mapa'), viejo = mapa.querySelector('svg'); if (viejo) viejo.remove();
+    var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), base = mapa.getBoundingClientRect();
+    svg.setAttribute('width', mapa.scrollWidth); svg.setAttribute('height', mapa.scrollHeight);
+    enlaces.forEach(function (e) {
+      var a = mapa.querySelector('[data-id="' + CSS.escape(e.de) + '"]'), b = mapa.querySelector('[data-id="' + CSS.escape(e.a) + '"]');
+      if (!a || !b) return;
+      var r = a.getBoundingClientRect(), s = b.getBoundingClientRect(), dx = mapa.scrollLeft - base.left, dy = -base.top;
+      var der = s.left > r.left, igual = Math.abs(s.left - r.left) < 5;
+      var x1 = (der || igual ? r.right : r.left) + dx, x2 = (der && !igual ? s.left : s.right) + dx;
+      var y1 = r.top + r.height / 2 + dy, y2 = s.top + s.height / 2 + dy, c = igual ? x1 + 40 : (x1 + x2) / 2;
+      var path = document.createElementNS(ns, 'path');
+      var d = 'M' + x1 + ' ' + y1 + ' C' + c + ' ' + y1 + ' ' + c + ' ' + y2 + ' ' + x2 + ' ' + y2;
+      var saltadas = [].filter.call(mapa.querySelectorAll('.capa'), function (col) {
+        var k = col.getBoundingClientRect().left; return k > Math.min(r.left, s.left) + 5 && k < Math.max(r.left, s.left) - 5;
+      });
+      if (saltadas.length) { // rodea por debajo para no parecer conectada a lo que cruza
+        var fondo = Math.max.apply(null, saltadas.map(function (col) { return col.getBoundingClientRect().bottom; })) + dy + 24;
+        var k = x2 > x1 ? 52 : -52;
+        d = 'M' + x1 + ' ' + y1 + ' C' + (x1 + k / 2) + ' ' + y1 + ' ' + (x1 + k / 2) + ' ' + fondo + ' ' + (x1 + k) + ' ' + fondo +
+          ' L' + (x2 - k) + ' ' + fondo + ' C' + (x2 - k / 2) + ' ' + fondo + ' ' + (x2 - k / 2) + ' ' + y2 + ' ' + x2 + ' ' + y2;
+      }
+      path.setAttribute('d', d);
+      path.setAttribute('fill', 'none'); path.setAttribute('stroke', 'currentColor');
+      var activo = sel && (e.de === sel || e.a === sel);
+      path.setAttribute('stroke-width', activo ? 2.5 : 1); path.setAttribute('opacity', sel && !activo ? 0.08 : 0.45);
+      var punta = document.createElementNS(ns, 'circle');
+      punta.setAttribute('cx', x2); punta.setAttribute('cy', y2); punta.setAttribute('r', 4); punta.setAttribute('fill', 'currentColor');
+      punta.setAttribute('opacity', sel && !activo ? 0.08 : 0.7);
+      svg.appendChild(path); svg.appendChild(punta);
+    });
+    mapa.appendChild(svg);
+  }
+  function pintar() {
+    nodos = D.nodos.concat(temporal ? T.nodos || [] : []);
+    enlaces = D.enlaces.concat(temporal ? T.enlaces || [] : []);
+    if (!nodos.some(function (n) { return n.id === sel; })) sel = null;
+    var mapa = $('mapa'), q = $('buscar').value.toLowerCase(), v = sel ? vecinos(sel) : null, capas = {};
+    mapa.textContent = '';
+    nodos.forEach(function (n) {
+      if (!capas[n.capa]) { capas[n.capa] = el('div', '', 'capa'); capas[n.capa].appendChild(el('b', n.capa)); mapa.appendChild(capas[n.capa]); }
+      var m = marca(n.id), b = el('button', n.nombre, 'nodo' + (m ? ' ' + m.estado : ''));
+      b.dataset.id = n.id; if (m) b.appendChild(el('span', m.estado));
+      if ((v && !v[n.id]) || (q && n.nombre.toLowerCase().indexOf(q) < 0)) b.classList.add('tenue');
+      b.setAttribute('aria-pressed', String(sel === n.id));
+      b.onclick = function () { sel = sel === n.id ? null : n.id; pintar(); };
+      capas[n.capa].appendChild(b);
+    });
+    if (!nodos.length) mapa.appendChild(el('p', 'Todavía no hay nada construido.'));
+    $('bGeneral').setAttribute('aria-pressed', String(!temporal));
+    $('bTemporal').setAttribute('aria-pressed', String(temporal));
+    $('bTemporal').disabled = !T;
+    $('titulo').textContent = D.proyecto || 'Diagrama';
+    $('fecha').textContent = D.actualizado ? 'Actualizado: ' + D.actualizado : '';
+    panel(); lineas();
+  }
+  $('bGeneral').onclick = function () { temporal = false; pintar(); };
+  $('bTemporal').onclick = function () { temporal = true; pintar(); };
+  $('limpiar').onclick = function () { sel = null; $('buscar').value = ''; pintar(); };
+  $('buscar').oninput = pintar; window.onresize = lineas;
+  pintar();
+})();
+</script>
+</body>
+</html>
