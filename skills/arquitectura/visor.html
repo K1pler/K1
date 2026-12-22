@@ -4,25 +4,43 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diagrama del proyecto</title>
 <style>
-:root{--f:#fff;--t:#1d2330;--s:#667085;--b:#d0d5dd;--c:#f5f6f8}
-@media(prefers-color-scheme:dark){:root{--f:#14171d;--t:#e8eaf0;--s:#9aa3b2;--b:#3a4150;--c:#1d222b}}
+:root{--f:#f6f7f9;--t:#1a1f29;--s:#697386;--b:#dfe3ea;--c:#fff;--hub:#1a1f29;--hubt:#fff;--hi:#5b47d6;--linea:#8a93a5}
+@media(prefers-color-scheme:dark){:root{--f:#12151b;--t:#e8eaf0;--s:#9aa3b2;--b:#343b49;--c:#1b2029;--hub:#e8eaf0;--hubt:#12151b;--hi:#a394ff;--linea:#667085}}
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--f);color:var(--t)}
-header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--b)}
-h1{font-size:16px;margin:0 8px 0 0}h2{font-size:14px;margin:14px 0 6px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--b);background:var(--c)}
+h1{font-size:16px;margin:0 8px 0 0}h2{font-size:14px;margin:0 0 6px}h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--s);margin:14px 0 6px}
 button,input{font:inherit;color:inherit;background:var(--c);border:1px solid var(--b);border-radius:6px;padding:6px 10px}
-button{cursor:pointer}button[aria-pressed=true]{border-color:var(--t);font-weight:600}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--hub);border-color:var(--hub);color:var(--hubt)}
+button:disabled{opacity:.45;cursor:default}
 small{color:var(--s)}
-main{display:flex;flex-wrap:wrap;gap:16px;padding:16px}
-#mapa{position:relative;flex:3 1 520px;display:flex;gap:56px;overflow:auto;align-items:flex-start;padding-bottom:48px}
+main{max-width:1280px;margin:0 auto;padding:16px}
+#mapa{position:relative;overflow:auto;padding:0 36px}
 #mapa svg{position:absolute;left:0;top:0;pointer-events:none}
-.capa{display:flex;flex-direction:column;gap:14px;min-width:150px;position:relative}
-.capa>b{color:var(--s);text-transform:uppercase;font-size:11px}
-.nodo{text-align:left;border-width:2px;position:relative}
-.nodo span{display:block;font-size:11px;font-weight:700}
-.nuevo{border-color:#1a7f37;color:inherit}.cambia{border-color:#c2410c}.afectado{border-color:#a16207;border-style:dashed}
-.actual{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb55}.pendiente{border-style:dotted}.hecho{border-color:#1a7f37}
-.tenue{opacity:.25}
-aside{flex:1 1 260px;background:var(--c);border-radius:8px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.capa{border:1px solid color-mix(in srgb,var(--k) 30%,transparent);background:color-mix(in srgb,var(--k) 7%,transparent);border-radius:8px;padding:8px 14px 14px;margin-bottom:34px}
+.capa>b{display:block;color:var(--s);text-transform:uppercase;letter-spacing:.08em;font-size:10px;margin-bottom:10px}
+.fila-nodos{display:flex;flex-wrap:wrap;justify-content:center;gap:30px 24px}
+.nodo{position:relative;z-index:1;width:170px;text-align:left;border-radius:4px;border-left:3px solid var(--k);font:600 12px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;transition:opacity .25s}
+.nodo span{display:block;font-size:10px;font-weight:700}
+.nodo i{display:block;height:3px;margin-top:6px;background:var(--b)}.nodo i::after{content:"";display:block;height:3px;width:var(--w);background:var(--k)}
+.nodo.hub{background:var(--hub);border-color:var(--hub);color:var(--hubt)}
+.nodo.rel{outline:1.5px solid var(--hi)}.nodo.sel{outline:3px solid var(--t)}
+.nuevo{border:2px solid #1a7f37}.cambia{border:2px solid #c2410c}.afectado{border:2px dashed #a16207}
+.actual{border:2px solid #2563eb;box-shadow:0 0 0 3px #2563eb55}.pendiente{border-style:dotted;border-width:2px}.hecho{border:2px solid #1a7f37}
+.tenue{opacity:.16}
+.arista{fill:none;stroke:var(--linea);stroke-width:1.2;transition:opacity .25s}
+.arista.rel{stroke:var(--hi);stroke-width:2;stroke-dasharray:6 4;animation:flujo .7s linear infinite}
+.arista.tenue{opacity:.12}
+@keyframes flujo{to{stroke-dashoffset:-10}}
+@media(prefers-reduced-motion:reduce){.arista.rel{animation:none}}
+aside{background:var(--c);border:1px solid var(--b);border-radius:8px;padding:12px 14px;min-width:0;overflow-wrap:anywhere}
+#panel{position:sticky;bottom:0;z-index:2;border-top:3px solid var(--hub);max-height:36vh;overflow:auto}
+#resumen{margin-top:14px}
+.grupo{display:grid;grid-template-columns:200px 1fr 70px;gap:10px;align-items:center;padding:5px 4px;border-radius:6px}
+.grupo i{display:block;height:5px;border-radius:3px;background:var(--k)}
+.punto{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-right:8px}
+.grupo:hover,.paso:hover,.paso.on{background:color-mix(in srgb,var(--s) 12%,transparent)}
+.paso{display:flex;gap:10px;align-items:center;padding:5px 4px;border-radius:6px;cursor:default}
+.num{flex:none;width:22px;height:22px;border-radius:50%;background:var(--hub);color:var(--hubt);font-size:12px;display:flex;align-items:center;justify-content:center}
 ul,ol{padding-left:18px;margin:4px 0}
 </style>
 </head>
@@ -31,97 +49,183 @@ ul,ol{padding-left:18px;margin:4px 0}
   <h1 id="titulo">Diagrama</h1>
   <button id="bGeneral">General</button><button id="bTemporal">Cambio o creación en curso</button>
   <input id="buscar" type="search" placeholder="Buscar módulo" aria-label="Buscar módulo">
-  <button id="limpiar">Vista general</button><small>● destino de la conexión</small><small id="fecha"></small>
+  <button id="limpiar">Vista general</button><small>Pasa el ratón por un módulo; clic para fijarlo</small><small id="fecha"></small>
 </header>
-<main><div id="mapa"></div><aside id="panel" aria-live="polite"></aside></main>
+<main><div id="mapa"></div><aside id="panel" aria-live="polite"></aside><aside id="resumen"></aside></main>
 <script src="datos.js"></script>
 <script src="temporal.js"></script>
 <script>
 (function () {
   var D = window.DIAGRAMA || { nodos: [], enlaces: [] }, T = window.TEMPORAL || null;
-  var temporal = !!T, sel = null, nodos = [], enlaces = [];
+  var temporal = !!T, fijo = null, nodos = [], enlaces = [], capas = [], cajas = {}, aristas = [], reloj = null;
+  var COLORES = ['#d9497f', '#e9682c', '#2373d6', '#0fa37a', '#5d6b82', '#d99a0b', '#8b5cf6'];
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, texto, clase) { var e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
   function lista(titulo, items, padre, tag) {
     if (!items || !items.length) return;
-    padre.appendChild(el('h2', titulo));
+    padre.appendChild(el('h3', titulo));
     var l = el(tag || 'ul'); items.forEach(function (i) { l.appendChild(el('li', i)); }); padre.appendChild(l);
   }
   function marca(id) { return temporal && T.marcas ? T.marcas[id] : null; }
-  function nombre(id) { var n = nodos.filter(function (x) { return x.id === id; })[0]; return n ? n.nombre : id; }
-  function vecinos(id) {
-    var v = {}; v[id] = 1;
-    enlaces.forEach(function (e) { if (e.de === id) v[e.a] = 1; if (e.a === id) v[e.de] = 1; });
-    return v;
-  }
-  function panel() {
+  function nodo(id) { return nodos.filter(function (x) { return x.id === id; })[0]; }
+  function nombre(id) { var n = nodo(id); return n ? n.nombre : id; }
+  function color(capa) { return COLORES[capas.indexOf(capa) % COLORES.length]; }
+
+  function panel(id) {
     var p = $('panel'); p.textContent = '';
-    if (sel) {
-      var n = nodos.filter(function (x) { return x.id === sel; })[0], m = marca(sel);
-      p.appendChild(el('h2', n.nombre)); p.appendChild(el('p', n.que));
+    if (id) {
+      var n = nodo(id), m = marca(id);
+      p.appendChild(el('h2', n.nombre + ' · ' + n.capa)); p.appendChild(el('div', n.que));
       if (m) p.appendChild(el('p', m.estado.toUpperCase() + ': ' + m.nota));
-      lista('Usa', enlaces.filter(function (e) { return e.de === sel; }).map(function (e) { return nombre(e.a) + (e.que ? ' · ' + e.que : ''); }), p);
-      lista('Lo usan', enlaces.filter(function (e) { return e.a === sel; }).map(function (e) { return nombre(e.de) + (e.que ? ' · ' + e.que : ''); }), p);
+      lista('Usa', enlaces.filter(function (e) { return e.de === id; }).map(function (e) { return nombre(e.a) + (e.que ? ' · ' + e.que : ''); }), p);
+      lista('Lo usan', enlaces.filter(function (e) { return e.a === id; }).map(function (e) { return nombre(e.de) + (e.que ? ' · ' + e.que : ''); }), p);
       lista('Archivos', n.archivos, p);
-      return;
-    }
-    if (temporal) {
+    } else if (temporal) {
       p.appendChild(el('h2', T.titulo || 'En curso'));
       lista('Bloques', (T.bloques || []).map(function (b) { return b.nombre + ' (' + b.estado + ')'; }), p, 'ol');
-      lista('Marcado', Object.keys(T.marcas || {}).map(function (id) { return nombre(id) + ': ' + T.marcas[id].estado + ' · ' + T.marcas[id].nota; }), p);
+      lista('Marcado', Object.keys(T.marcas || {}).map(function (k) { return nombre(k) + ': ' + T.marcas[k].estado + ' · ' + T.marcas[k].nota; }), p);
     } else {
-      p.appendChild(el('p', 'Pulsa un módulo para ver qué hace y con qué se relaciona.'));
-      (D.flujos || []).forEach(function (f) { lista('Flujo: ' + f.nombre, f.pasos, p, 'ol'); });
-      lista('A revisar', D.revisar, p);
+      p.appendChild(el('h2', 'Pasa el ratón por un módulo'));
+      p.appendChild(el('div', 'Se iluminan solo sus conexiones y aquí se explica qué hace y con qué se relaciona.'));
     }
   }
+
+  // ids: módulos a iluminar. Con uno solo se muestran también sus vecinos.
+  function ver(ids) {
+    var q = $('buscar').value.toLowerCase(), sel = {}, rel = {};
+    ids.forEach(function (i) { sel[i] = 1; });
+    aristas.forEach(function (x) {
+      var r = ids.length === 1 ? !!(sel[x.e.de] || sel[x.e.a]) : !!(sel[x.e.de] && sel[x.e.a]);
+      if (r) { rel[x.e.de] = rel[x.e.a] = 1; x.p.parentNode.appendChild(x.p); }
+      x.p.classList.toggle('rel', r); x.p.classList.toggle('tenue', ids.length > 0 && !r);
+    });
+    Object.keys(cajas).forEach(function (id) {
+      var c = cajas[id].classList;
+      c.toggle('sel', !!sel[id]); c.toggle('rel', !!rel[id] && !sel[id]);
+      c.toggle('tenue', (ids.length > 0 && !sel[id] && !rel[id]) || (!!q && nombre(id).toLowerCase().indexOf(q) < 0));
+      cajas[id].setAttribute('aria-pressed', String(fijo === id));
+    });
+    panel(ids.length === 1 ? ids[0] : null);
+  }
+  function volver() { ver(fijo ? [fijo] : []); }
+  function parar() { clearInterval(reloj); }
+  function sobre(e, ids) { e.onmouseenter = function () { ver(ids); }; e.onmouseleave = volver; }
+
+  // Conectores en ángulo recto. Si cruzaran otro módulo, rodean por un margen.
   function lineas() {
     var mapa = $('mapa'), viejo = mapa.querySelector('svg'); if (viejo) viejo.remove();
     var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), base = mapa.getBoundingClientRect();
-    svg.setAttribute('width', mapa.scrollWidth); svg.setAttribute('height', mapa.scrollHeight);
-    enlaces.forEach(function (e) {
-      var a = mapa.querySelector('[data-id="' + CSS.escape(e.de) + '"]'), b = mapa.querySelector('[data-id="' + CSS.escape(e.a) + '"]');
-      if (!a || !b) return;
-      var r = a.getBoundingClientRect(), s = b.getBoundingClientRect(), dx = mapa.scrollLeft - base.left, dy = -base.top;
-      var der = s.left > r.left, igual = Math.abs(s.left - r.left) < 5;
-      var x1 = (der || igual ? r.right : r.left) + dx, x2 = (der && !igual ? s.left : s.right) + dx;
-      var y1 = r.top + r.height / 2 + dy, y2 = s.top + s.height / 2 + dy, c = igual ? x1 + 40 : (x1 + x2) / 2;
-      var path = document.createElementNS(ns, 'path');
-      var d = 'M' + x1 + ' ' + y1 + ' C' + c + ' ' + y1 + ' ' + c + ' ' + y2 + ' ' + x2 + ' ' + y2;
-      var saltadas = [].filter.call(mapa.querySelectorAll('.capa'), function (col) {
-        var k = col.getBoundingClientRect().left; return k > Math.min(r.left, s.left) + 5 && k < Math.max(r.left, s.left) - 5;
+    var ancho = mapa.scrollWidth, alto = mapa.scrollHeight;
+    svg.setAttribute('width', ancho); svg.setAttribute('height', alto);
+    svg.innerHTML = '<defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a93a5"/></marker></defs>';
+    var caja = {};
+    Object.keys(cajas).forEach(function (id) {
+      var r = cajas[id].getBoundingClientRect(), x = r.left - base.left + mapa.scrollLeft, y = r.top - base.top + mapa.scrollTop;
+      caja[id] = { x: x, y: y, w: r.width, f: y + r.height };
+    });
+    var salidas = {}, llegadas = {};
+    function puerto(cuenta, id, lado, total) { // reparte los puntos de unión a lo ancho del módulo
+      var k = id + lado, i = cuenta[k] = (cuenta[k] || 0) + 1;
+      return caja[id].x + caja[id].w * i / (total[k] + 1);
+    }
+    var validos = enlaces.filter(function (e) { return caja[e.de] && caja[e.a] && e.de !== e.a; }).map(function (e) {
+      var a = caja[e.de], b = caja[e.a];
+      var baja = b.y > a.f, sube = b.f < a.y;
+      return { e: e, ls: sube ? 't' : 'b', ll: baja ? 't' : 'b' };
+    });
+    var totS = {}, totL = {};
+    validos.forEach(function (v) { totS[v.e.de + v.ls] = (totS[v.e.de + v.ls] || 0) + 1; totL[v.e.a + v.ll] = (totL[v.e.a + v.ll] || 0) + 1; });
+    aristas = validos.map(function (v, i) {
+      var a = caja[v.e.de], b = caja[v.e.a], desv = 7 + (i % 4) * 4;
+      var x1 = puerto(salidas, v.e.de, v.ls, totS), x2 = puerto(llegadas, v.e.a, v.ll, totL);
+      var y1 = v.ls === 'b' ? a.f : a.y, y2 = v.ll === 't' ? b.y : b.f;
+      var sy = v.ls === 'b' ? y1 + desv : y1 - desv, ly = v.ll === 't' ? y2 - desv : y2 + desv;
+      var cruza = Object.keys(caja).some(function (id) {
+        var c = caja[id];
+        return id !== v.e.de && id !== v.e.a && x2 > c.x && x2 < c.x + c.w && c.f > Math.min(sy, ly) && c.y < Math.max(sy, ly);
       });
-      if (saltadas.length) { // rodea por debajo para no parecer conectada a lo que cruza
-        var fondo = Math.max.apply(null, saltadas.map(function (col) { return col.getBoundingClientRect().bottom; })) + dy + 24;
-        var k = x2 > x1 ? 52 : -52;
-        d = 'M' + x1 + ' ' + y1 + ' C' + (x1 + k / 2) + ' ' + y1 + ' ' + (x1 + k / 2) + ' ' + fondo + ' ' + (x1 + k) + ' ' + fondo +
-          ' L' + (x2 - k) + ' ' + fondo + ' C' + (x2 - k / 2) + ' ' + fondo + ' ' + (x2 - k / 2) + ' ' + y2 + ' ' + x2 + ' ' + y2;
+      var d = 'M' + x1 + ' ' + y1 + ' V' + sy;
+      if (cruza) {
+        var carril = (x1 + x2) / 2 < ancho / 2 ? 6 + (i % 6) * 5 : ancho - 6 - (i % 6) * 5;
+        d += ' H' + carril + ' V' + ly;
       }
-      path.setAttribute('d', d);
-      path.setAttribute('fill', 'none'); path.setAttribute('stroke', 'currentColor');
-      var activo = sel && (e.de === sel || e.a === sel);
-      path.setAttribute('stroke-width', activo ? 2.5 : 1); path.setAttribute('opacity', sel && !activo ? 0.08 : 0.45);
-      var punta = document.createElementNS(ns, 'circle');
-      punta.setAttribute('cx', x2); punta.setAttribute('cy', y2); punta.setAttribute('r', 4); punta.setAttribute('fill', 'currentColor');
-      punta.setAttribute('opacity', sel && !activo ? 0.08 : 0.7);
-      svg.appendChild(path); svg.appendChild(punta);
+      d += ' H' + x2 + ' V' + y2;
+      var p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', d); p.setAttribute('class', 'arista'); p.setAttribute('marker-end', 'url(#punta)');
+      svg.appendChild(p);
+      return { e: v.e, p: p };
     });
     mapa.appendChild(svg);
   }
+
+  function resumen() {
+    var r = $('resumen'); r.textContent = '';
+    var medir = nodos.some(function (n) { return n.lineas; });
+    var tot = capas.map(function (c) {
+      var ns = nodos.filter(function (n) { return n.capa === c; });
+      return { capa: c, ids: ns.map(function (n) { return n.id; }), v: medir ? ns.reduce(function (s, n) { return s + (n.lineas || 0); }, 0) : ns.length };
+    });
+    var max = Math.max.apply(null, tot.map(function (t) { return t.v; }).concat(1));
+    r.appendChild(el('h3', medir ? 'Capas · líneas de código' : 'Capas · módulos'));
+    tot.forEach(function (t) {
+      var f = el('div', '', 'grupo'), n = el('span', t.capa), punto = el('b', '', 'punto'), barra = el('i');
+      f.style.setProperty('--k', color(t.capa)); n.insertBefore(punto, n.firstChild); barra.style.width = (t.v / max * 100) + '%';
+      var hueco = el('span'); hueco.appendChild(barra);
+      f.appendChild(n); f.appendChild(hueco); f.appendChild(el('small', String(t.v)));
+      sobre(f, t.ids); r.appendChild(f);
+    });
+    (D.flujos || []).forEach(function (fl) {
+      var cab = el('h3', 'Flujo: ' + fl.nombre + ' '), play = el('button', '▶ Recorrer'), filas = [];
+      cab.appendChild(play); r.appendChild(cab);
+      var destinos = (fl.pasos || []).map(function (paso, i) {
+        // un paso es un texto o { texto, nodo }; si es texto, se busca el módulo que nombra
+        var texto = typeof paso === 'string' ? paso : paso.texto, id = paso.nodo;
+        if (!id) {
+          var min = texto.toLowerCase();
+          var hallado = nodos.filter(function (n) { return min.indexOf(n.nombre.toLowerCase()) >= 0; })
+            .sort(function (a, b) { return min.indexOf(a.nombre.toLowerCase()) - min.indexOf(b.nombre.toLowerCase()); })[0];
+          id = hallado && hallado.id;
+        }
+        var f = el('div', '', 'paso'); f.appendChild(el('span', String(i + 1), 'num')); f.appendChild(el('span', texto));
+        sobre(f, cajas[id] ? [id] : []); r.appendChild(f); filas.push(f);
+        return cajas[id] ? [id] : [];
+      });
+      play.onclick = function () {
+        parar(); var i = 0;
+        var seguir = function () {
+          filas.forEach(function (f, j) { f.classList.toggle('on', j === i); });
+          if (i >= destinos.length) { parar(); volver(); return; }
+          ver(destinos[i]); i++;
+        };
+        seguir(); reloj = setInterval(seguir, 2500);
+      };
+    });
+    lista('A revisar', D.revisar, r);
+  }
+
   function pintar() {
+    parar();
     nodos = D.nodos.concat(temporal ? T.nodos || [] : []);
     enlaces = D.enlaces.concat(temporal ? T.enlaces || [] : []);
-    if (!nodos.some(function (n) { return n.id === sel; })) sel = null;
-    var mapa = $('mapa'), q = $('buscar').value.toLowerCase(), v = sel ? vecinos(sel) : null, capas = {};
-    mapa.textContent = '';
+    if (!nodos.some(function (n) { return n.id === fijo; })) fijo = null;
+    capas = []; cajas = {}; aristas = [];
+    nodos.forEach(function (n) { if (capas.indexOf(n.capa) < 0) capas.push(n.capa); });
+    var grado = {}, hub = null, maxLineas = Math.max.apply(null, nodos.map(function (n) { return n.lineas || 0; }).concat(1));
+    enlaces.forEach(function (e) { grado[e.de] = (grado[e.de] || 0) + 1; grado[e.a] = (grado[e.a] || 0) + 1; });
+    nodos.forEach(function (n) { if ((grado[n.id] || 0) > 2 && (!hub || grado[n.id] > grado[hub])) hub = n.id; });
+    var mapa = $('mapa'), filas = {}; mapa.textContent = '';
+    capas.forEach(function (c) {
+      var banda = el('div', '', 'capa'); banda.style.setProperty('--k', color(c)); banda.appendChild(el('b', c));
+      filas[c] = el('div', '', 'fila-nodos'); banda.appendChild(filas[c]); mapa.appendChild(banda);
+    });
     nodos.forEach(function (n) {
-      if (!capas[n.capa]) { capas[n.capa] = el('div', '', 'capa'); capas[n.capa].appendChild(el('b', n.capa)); mapa.appendChild(capas[n.capa]); }
-      var m = marca(n.id), b = el('button', n.nombre, 'nodo' + (m ? ' ' + m.estado : ''));
-      b.dataset.id = n.id; if (m) b.appendChild(el('span', m.estado));
-      if ((v && !v[n.id]) || (q && n.nombre.toLowerCase().indexOf(q) < 0)) b.classList.add('tenue');
-      b.setAttribute('aria-pressed', String(sel === n.id));
-      b.onclick = function () { sel = sel === n.id ? null : n.id; pintar(); };
-      capas[n.capa].appendChild(b);
+      var m = marca(n.id), b = el('button', n.nombre, 'nodo' + (n.id === hub ? ' hub' : '') + (m ? ' ' + m.estado : ''));
+      b.dataset.id = n.id; b.style.setProperty('--k', color(n.capa));
+      if (n.lineas) { var barra = el('i'); barra.style.setProperty('--w', Math.max(4, n.lineas / maxLineas * 100) + '%'); barra.title = n.lineas + ' líneas'; b.appendChild(barra); }
+      if (m) b.appendChild(el('span', m.estado));
+      sobre(b, [n.id]); b.onfocus = function () { ver([n.id]); };
+      b.onclick = function () { parar(); fijo = fijo === n.id ? null : n.id; volver(); };
+      cajas[n.id] = b; filas[n.capa].appendChild(b);
     });
     if (!nodos.length) mapa.appendChild(el('p', 'Todavía no hay nada construido.'));
     $('bGeneral').setAttribute('aria-pressed', String(!temporal));
@@ -129,12 +233,12 @@ ul,ol{padding-left:18px;margin:4px 0}
     $('bTemporal').disabled = !T;
     $('titulo').textContent = D.proyecto || 'Diagrama';
     $('fecha').textContent = D.actualizado ? 'Actualizado: ' + D.actualizado : '';
-    panel(); lineas();
+    lineas(); resumen(); volver();
   }
   $('bGeneral').onclick = function () { temporal = false; pintar(); };
   $('bTemporal').onclick = function () { temporal = true; pintar(); };
-  $('limpiar').onclick = function () { sel = null; $('buscar').value = ''; pintar(); };
-  $('buscar').oninput = pintar; window.onresize = lineas;
+  $('limpiar').onclick = function () { parar(); fijo = null; $('buscar').value = ''; volver(); };
+  $('buscar').oninput = volver; window.onresize = function () { lineas(); volver(); };
   pintar();
 })();
 </script>

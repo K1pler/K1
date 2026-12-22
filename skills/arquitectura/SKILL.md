@@ -23,7 +23,10 @@ window.TEMPORAL = { titulo:"Cambio: ...", bloques:[{ nombre:"Registro", estado:"
 Estados: `nuevo`, `cambia`, `afectado` (podría romperse), `actual`, `hecho`, `pendiente`.
 Lo que aún no existe va en `TEMPORAL.nodos` y pasa a `datos.js` cuando se construye.
 
+Opcionales: `lineas` en un nodo (líneas de código contadas, no estimadas; el visor dibuja su tamaño) y, en `flujos`, pasos como `{ texto:"", nodo:"api" }` para iluminar ese módulo.
+
 ## Mantener
+- Pon las capas en orden, de la que usa a la usada: el visor las apila de arriba abajo según aparecen en `nodos`.
 - General: entre 5 y 15 módulos agrupados por capa. Sácalo del código (imports, llamadas, configuración), no de nombres ni del README. Lo no comprobado, márcalo "sin verificar".
 - Si ya existe, actualiza solo lo afectado desde el commit guardado (`git diff` y archivos sin commit).
 - Explora tú; en un proyecto grande, con subagentes `model: haiku`.
