@@ -21,7 +21,7 @@ Regla: ante la duda, Playwright para webs y Windows MCP para todo lo demás. Di 
 
 ## Preparar
 - Comprueba qué herramientas hay antes de empezar: las de Windows MCP aparecen como `mcp__windows-mcp__*`; Playwright, con `playwright-cli --version`. Si falta una, dilo y no la simules. Propón instalarla y espera un sí.
-- Windows MCP no lo trae este plugin. Si no aparece, pide al usuario que lo añada en su configuración de Claude Code (`/mcp` lo muestra).
+- Windows MCP no lo trae este plugin. Si no aparece, pide al usuario que lo añada en su configuración de Claude Code (`/mcp` lo muestra). Los comandos de instalación están en el README de k1, sección "Requisitos del modo escritorio".
 - Empieza siempre con una captura o un `snapshot` para ver el estado real de la pantalla. No actúes sobre lo que recuerdes.
 
 ## Actuar
