@@ -43,6 +43,7 @@ Escribe `k1: lo que quieres` (proyecto nuevo, cambio, prueba, lo que sea). Elige
 | Desarrollo | `supabase`, `supabase-postgres-best-practices` | Base de datos y autenticación |
 | Desarrollo | `frontend-design`, `responsive-craft` | Interfaz y adaptación a pantallas |
 | Pruebas | `probar` | Recorrer la app en un navegador real (Playwright) |
+| Pruebas | `escritorio` | Controlar el ordenador o una web: Windows MCP, Playwright o ambos |
 | Seguridad | `security-audit` | Revisar un cambio o auditar (la completa gasta mucho) |
 | Seguridad | `garak` | Probar un chatbot o función de IA, solo en local o pruebas |
 | Despliegue | `ci-cd-and-automation` | Integración y despliegue automáticos |

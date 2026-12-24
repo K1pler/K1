@@ -24,6 +24,7 @@ Las instrucciones del usuario y el CLAUDE.md del proyecto mandan sobre estas reg
 - Pregunta solo antes de algo destructivo, difícil de deshacer o ambiguo en algo que cambie el resultado, además de la pregunta de explicación, el plan de "k1:" y las paradas entre bloques.
 - Servicio nuevo o cambio de estructura o de datos: usa k1:disenar antes de planificar.
 - Tarea grande (varias partes o decisiones de diseño): usa la skill k1:planificar.
+- Hacer algo en pantalla (clics, teclado, una app de escritorio o una web de forma interactiva): usa k1:escritorio. Sus acciones con efecto piden sí antes.
 - Interfaz nueva o rediseño: usa la skill k1:frontend-design. En arreglos pequeños, respeta el estilo existente.
 - Si existe docs/diagrama/ y tu cambio añade, quita, mueve o conecta de otra forma módulos, actualiza el diagrama general antes de terminar (k1:arquitectura), con o sin explicación.
 - Al crear o cambiar maquetación de interfaz: usa también k1:responsive-craft (modo Adaptive, sin preguntar) y comprueba anchos de móvil, tableta y escritorio.

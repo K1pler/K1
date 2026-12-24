@@ -28,4 +28,4 @@ Objetivo: $ARGUMENTS
 Por cada fallo: pasos para reproducirlo, qué pasó, qué se esperaba y la captura. Di también qué no se probó. Si lo llamó el usuario, no arregles nada sin que lo pida; dentro de k1:cambio o de un bloque, arregla lo que haya roto ese trabajo.
 
 ## Escritorio
-Playwright solo controla el navegador. En Windows, las apps de escritorio requieren el control de ordenador de la app de escritorio de Claude; dilo y no lo simules.
+Playwright solo controla el navegador. Para apps de escritorio o diálogos del sistema, usa k1:escritorio (Windows MCP); no lo simules.

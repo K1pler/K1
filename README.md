@@ -38,4 +38,6 @@ Diagrama: docs/diagrama/index.html (abrir en el navegador).
 
 Cambiar el paquete: /k1:actualizar <qué quieres> (mejor desde la carpeta de k1). Comprobación: node scripts/comprobar.js.
 
+Controlar el ordenador o una web a mano: /k1:escritorio (elige Windows MCP, Playwright o ambos; las acciones con efecto piden sí).
+
 Al volver: /k1:aldia. Pendientes: "pendiente: texto", "pendientes", "cerrar pendiente N".
