@@ -26,7 +26,7 @@ Regla: ante la duda, Playwright para webs y Windows MCP para todo lo demás. Di 
 
 ## Actuar
 1. Un paso cada vez: captura o `snapshot`, acción, nueva captura. No encadenes clics sin mirar el resultado.
-2. Usa el navegador de Playwright en su propio perfil (`--headed --persistent`), no el del usuario, salvo que pida lo contrario.
+2. Usa el navegador de Playwright en su propio perfil (`--headed --persistent`), no el del usuario, salvo que pida lo contrario. Si no encuentra Chrome, añade `--browser=msedge`.
 3. Escribe en el chat qué vas a hacer antes de cada acción con efecto.
 4. Si la pantalla no es la esperada, para y explica qué ves. No insistas con clics a ciegas.
 

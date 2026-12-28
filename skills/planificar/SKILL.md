@@ -9,5 +9,5 @@ description: Úsala antes de programar una tarea grande, con varias partes, deci
 2. Escribe un plan corto: objetivo, cómo se comprobará que funciona, archivos a tocar, pasos en orden y riesgos.
 3. Cada paso debe dejar el proyecto funcionando y tener su comprobación.
 4. Descarta lo que nadie ha pedido.
-5. En modo explicado, los pasos son bloques (ver reglas): enseña la lista, márcala en el diagrama temporal y espera un sí. En modo rápido, espera un sí solo si hay una decisión cara de deshacer.
+5. En modo explicado, los pasos son bloques (${CLAUDE_PLUGIN_ROOT}/bloques.md): enseña la lista y márcala en el diagrama temporal. Si el plan ya está aprobado, no pidas otro sí salvo que cambie o aparezca una decisión cara de deshacer; si no lo está, pídelo como dice "Plan y sí".
 6. Si surge algo que invalida el plan, actualízalo y dilo.

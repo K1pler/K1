@@ -36,7 +36,8 @@ process.stdin.on('data', (d) => (entrada += d)).on('end', () => {
   const rel = path.relative(dir, path.resolve(dir, archivo)).split(path.sep).join('/');
   if (rel.startsWith('..') || path.isAbsolute(rel) || excluido(rel)) return;
   if (estado === 'plan') {
-    console.error('Plan pendiente del sí del usuario: presenta el plan y termina el turno. Si ya lo ha aprobado o descartado, anota el modo (explicado o rapido).');
+    console.error('Plan pendiente del sí del usuario: presenta el plan y termina el turno. Si ya lo ha aprobado o descartado, anota el modo: ' +
+      `node "${path.join(__dirname, 'modo.js').split(path.sep).join('/')}" rapido "${dir.split(path.sep).join('/')}" (o explicado).`);
     process.exit(2);
   }
   let nuevas = 0;

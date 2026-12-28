@@ -1,8 +1,17 @@
 # k1
 
-Uso normal: escribe `k1: lo que quieres`. Propone un plan con las herramientas adecuadas y no edita código hasta tu respuesta.
+Uso normal: escribe lo que quieres, como un mensaje normal. K1 dice en la primera línea la fase del ciclo de vida y las herramientas (`Fase: Cambios · Herramientas: cambio, systematic-debugging`), hace directo lo trivial y para lo demás enseña el plan y no edita código hasta tu sí. Con `k1:` delante planifica cualquier cambio, aunque sea trivial.
 
-Arrancar (sin instalar):
+Dejarlo cargado siempre (terminal y extensión de VS Code o Cursor; surte efecto en la siguiente sesión):
+
+    # PowerShell
+    New-Item -ItemType Junction -Path "$HOME\.claude\skills\k1" -Target "$HOME\k1"
+    # bash/zsh
+    ln -s ~/k1 ~/.claude/skills/k1
+
+Para quitarlo, borra ese enlace (no la carpeta `~/k1`).
+
+Arrancar solo cuando quieras, sin enlace:
 
     claude --model sonnet --effort medium --plugin-dir ~/k1
 
@@ -24,7 +33,9 @@ responsive-craft es copia de kylezantos/responsive-craft (declara MIT en su READ
 spec-driven-development y ci-cd-and-automation son copia de addyosmani/agent-skills (MIT).
 architecture-patterns, api-design-principles y nodejs-backend-patterns son copia de wshobson/agents (MIT). supabase y supabase-postgres-best-practices, de supabase/agent-skills (MIT).
 
-Primer comando: /k1:nuevo (carpeta vacía) o /k1:adaptar (proyecto existente).
+No hace falta empezar por un comando; si prefieres, /k1:nuevo (carpeta vacía) o /k1:adaptar (proyecto existente).
+
+Las copias de terceros no se modifican: cuando una choca con otra o con k1, lo resuelven `reglas.md` y `router.md`.
 
 Modelos: la sesión va en Sonnet (sube con /effort high si hace falta). Opus solo entra como subagente en diseños y cambios delicados.
 
@@ -33,10 +44,10 @@ Al actualizar k1, borra la carpeta anterior antes de copiar la nueva.
 
 test-driven-development, systematic-debugging y verification-before-completion son copia de obra/superpowers (MIT). Para cambios: /k1:cambio.
 
-Antes de programar pregunta si quieres explicación. Con ella trabaja por bloques, para entre uno y otro y hay un freno de 400 líneas sin commit.
+Al aprobar el plan eliges si quieres explicación. Con ella trabaja por bloques, para entre uno y otro y hay un freno de 400 líneas sin commit.
 Diagrama: docs/diagrama/index.html (abrir en el navegador).
 
-Cambiar el paquete: /k1:actualizar <qué quieres> (mejor desde la carpeta de k1). Comprobación: node scripts/comprobar.js.
+Cambiar el paquete: /k1:actualizar <qué quieres> (mejor desde la carpeta de k1). Comprobación: node scripts/comprobar.js. Pruebas: node --test scripts/k1.test.js.
 
 Controlar el ordenador o una web a mano: /k1:escritorio (elige Windows MCP, Playwright o ambos; las acciones con efecto piden sí).
 

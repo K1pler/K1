@@ -11,6 +11,7 @@ Objetivo: $ARGUMENTS
 ## Preparar
 - Entorno: Windows. Comprueba `playwright-cli --version`. Si falta, propón `npm install -g @playwright/cli@latest` y espera un sí.
 - `playwright-cli --help` lista los comandos.
+- Por defecto busca Google Chrome. Si `open` dice que no lo encuentra, repítelo con `--browser=msedge` (Edge viene con Windows) antes de proponer instalar otro navegador.
 - Sirve para producción, pruebas o local: usa la URL que dé el usuario. Si no da ninguna, pregunta cuál.
 - En producción navega y prueba con normalidad, con una cuenta y datos de prueba. Antes de cualquier acción con efecto real (pagar, enviar correos o mensajes, borrar, publicar, crear registros que vean otros) di qué vas a hacer y espera un sí. Sin pruebas de carga ni envíos repetidos.
 - Si la sesión ya está iniciada, úsala. Si no, deja que el usuario escriba la contraseña en la ventana del navegador y espera. Nunca la pidas en el chat.

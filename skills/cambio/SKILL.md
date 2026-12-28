@@ -10,7 +10,7 @@ Petición: $ARGUMENTS
 
 Si es trivial (texto, color, un estilo aislado): aplícalo, compruébalo y salta el resto.
 
-Pregunta si quiere explicación (ver reglas).
+Si el plan no está aprobado, preséntalo como dice "Plan y sí" (ahí se elige la explicación).
 
 ## 1. Daños colaterales, antes de tocar
 Lee docs/contexto.md. Busca en todo el proyecto quién usa lo que vas a cambiar: llamadas e importaciones, rutas y quién consume la API, tablas, columnas, políticas RLS y migraciones, variables de entorno, pantallas y pruebas que lo cubren.
@@ -22,7 +22,7 @@ Pide un sí si toca datos existentes, permisos, pagos o un contrato que usan ter
 Ejecuta las pruebas actuales y anota lo que ya fallaba. Si cambia la interfaz, captura antes las pantallas afectadas con k1:probar.
 
 ## 3. Aplicar
-Para la lógica, k1:test-driven-development. Cambio mínimo. En modo explicado y con más de un bloque, ve bloque a bloque.
+Para la lógica, k1:test-driven-development. Cambio mínimo. En modo explicado y con más de un bloque, ve bloque a bloque (${CLAUDE_PLUGIN_ROOT}/bloques.md).
 
 ## 4. Probar, las dos a la vez
 - Lanza la suite en segundo plano.
