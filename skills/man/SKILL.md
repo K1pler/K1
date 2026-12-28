@@ -13,7 +13,7 @@ Argumento: $ARGUMENTS
 - Con un comando: lee `${CLAUDE_PLUGIN_ROOT}/skills/<comando>/SKILL.md` y explica para qué sirve, cuándo usarlo, un ejemplo, qué archivos cambia y qué pregunta antes de hacer. No lo ejecutes.
 
 ## La forma normal de usarlo
-Escribe `k1: lo que quieres` (proyecto nuevo, cambio, prueba, lo que sea). Elige las herramientas, te enseña el plan y espera tu sí. Los comandos de abajo son para usar uno concreto.
+Escribe lo que quieres, como un mensaje normal. K1 dice en la primera línea la fase del ciclo de vida y las herramientas, hace directo lo trivial y para lo demás enseña el plan y espera tu sí. `k1:` delante obliga a planificar cualquier cambio. Los comandos de abajo son para usar uno concreto.
 
 ## Comandos que agrupan varias fases
 | Comando | Cuándo | Recorrido | Se para en |
@@ -24,7 +24,7 @@ Escribe `k1: lo que quieres` (proyecto nuevo, cambio, prueba, lo que sea). Elige
 | `aldia` | Al volver al proyecto | Último cambio → tarea actual → pendientes → contexto, diagrama y paquete | Antes de corregir desajustes |
 | `actualizar` | Cambiar K1 | Analizar → viabilidad y sinergia → aplicar → comprobar | Antes de tocar y antes del commit |
 
-`nuevo`, `adaptar` (al aplicar) y `cambio` preguntan si quieres explicación; con `k1:` se responde al aprobar el plan.
+La explicación por bloques se elige al aprobar el plan (`sí con explicación` o `sí rápido`).
 
 ## Por fase (todos empiezan por /k1:)
 | Fase | Comando | Para qué |

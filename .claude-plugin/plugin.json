@@ -1,5 +1,5 @@
 {
   "name": "k1",
-  "version": "3.5.0",
-  "description": "Cambio minimo, pruebas justas, planificacion para tareas grandes, diseno de interfaces y mapas de arquitectura."
+  "version": "3.6.0",
+  "description": "Ciclo de vida del software con fase y herramientas automaticas: cambio minimo, pruebas justas, plan para tareas grandes, diseno de interfaces y mapas de arquitectura."
 }

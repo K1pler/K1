@@ -1,18 +1,32 @@
-// Atiende lo que escribe el usuario: pendientes (sin gastar tokens) y "k1: ..." (plan primero).
+// Atiende lo que escribe el usuario: pendientes (sin gastar tokens), "k1: ..." (plan obligatorio) y el resto
+// de mensajes (recordatorio de fase). Con el argumento "router" entrega el enrutado al arrancar la sesión.
 const fs = require('fs'), path = require('path');
+const raiz = path.join(__dirname, '..').split(path.sep).join('/');
+const barras = (p) => p.split(path.sep).join('/');
+const router = (dir) => fs.readFileSync(path.join(__dirname, '..', 'router.md'), 'utf8').split('{ROOT}').join(raiz).split('{DIR}').join(barras(dir));
+const bloques = () => fs.readFileSync(path.join(__dirname, '..', 'bloques.md'), 'utf8');
+// Solo un sí o un no sueltos responden al plan: cualquier otra cosa (dudas, correcciones) mantiene el bloqueo.
+const si = /^(s[ií]|vale|ok|okey|dale|adelante|hazlo|ejec[uú]talo|aprobado)([\s,.!]+(s[ií]|con explicaci[oó]n|r[aá]pido|sin parar|adelante|hazlo|ejec[uú]talo))*[\s,.!]*$/i;
+const no = /^(no|cancela|olv[ií]dalo|d[eé]jalo)([\s,.!]+gracias)?[\s.!]*$/i;
+// Tampoco abren una tarea nueva: "sigue", comandos y avisos automáticos.
+const sinRecordatorio = /^([\/<]|((gracias|siguiente|sigue|contin[uú]a)(\s+sin parar)?[\s.,!]*)?$)/i;
+if (process.argv[2] === 'router') { // aviso de inicio; al reanudar en modo explicado, también las reglas por bloques
+  const d = process.env.CLAUDE_PROJECT_DIR || process.cwd();
+  let estado = '';
+  try { estado = fs.readFileSync(require('../hooks/modo')(d), 'utf8').trim(); } catch {}
+  process.stdout.write(router(d) + (estado === 'explicado' ? `\n${bloques()}` : ''));
+  process.exit(0);
+}
 let entrada = '';
 process.stdin.on('data', (d) => (entrada += d)).on('end', () => {
   const ev = JSON.parse(entrada || '{}');
   let texto = (ev.hook_event_name === 'UserPromptExpansion' ? ev.command_args || '' : ev.prompt || '').trim();
   const dir = process.env.CLAUDE_PROJECT_DIR || ev.cwd || process.cwd();
   const modo = require('../hooks/modo')(dir);
-  let pide = false;
+  let pide = false, aprobado = false;
   if (ev.hook_event_name === 'UserPromptSubmit') {
-    // Solo un sí (o descartarlo) levanta el bloqueo del plan; dudas y correcciones lo mantienen.
-    const si = /^(s[ií](\s*[,.!]|\s+(con|r[aá]pido|adelante|hazlo)|\s*$)|(vale|ok|okey|dale|adelante|hazlo|ejec[uú]talo|aprobado)(?![a-záéíóúñ]))/i;
-    const no = /^(no(\s*[,.!]|\s*$)|cancela|olv[ií]dalo|d[eé]jalo)/i;
-    if (no.test(texto) || (si.test(texto) && !/\bpero\b/i.test(texto))) {
-      try { if (fs.readFileSync(modo, 'utf8').trim() === 'plan') fs.rmSync(modo); } catch {}
+    if (si.test(texto) || no.test(texto)) {
+      try { if (fs.readFileSync(modo, 'utf8').trim() === 'plan') { fs.rmSync(modo); aprobado = si.test(texto); } } catch {}
     }
     const r = texto.match(/^k1:\s*([\s\S]+)$/i);
     if (r) [pide, texto] = [true, r[1].trim()];
@@ -28,10 +42,21 @@ process.stdin.on('data', (d) => (entrada += d)).on('end', () => {
   else if (/^¿?\s*(qu[eé] )?pendientes( hay| tengo)?\s*\??$/i.test(texto)) accion = 'listar';
   else if (pide) { // bloquea ediciones hasta tu respuesta y añade las instrucciones
     fs.writeFileSync(modo, 'plan\n');
-    const raiz = path.join(__dirname, '..').split(path.sep).join('/');
-    console.log(fs.readFileSync(path.join(__dirname, '..', 'router.md'), 'utf8').split('{ROOT}').join(raiz));
+    console.log(`El mensaje empieza por "k1:": si hay algo que cambiar, presenta el plan aunque sea trivial. Si solo es una pregunta, respóndela y levanta el bloqueo con node "${raiz}/hooks/modo.js" rapido "${barras(dir)}".\n\n${router(dir)}`);
     return;
-  } else return; // mensaje normal: sigue hacia Claude
+  } else { // mensaje normal: sigue hacia Claude, con un recordatorio corto
+    if (aprobado) {
+      console.log(`K1: plan aprobado. Anota el modo con node "${raiz}/hooks/modo.js" explicado (o rapido) "${barras(dir)}", empieza con «Fase: … · Herramientas: …» ` +
+        'y, antes de editar o probar, carga con la herramienta Skill cada skill del plan (k1:…): no las apliques de memoria.' +
+        (/explicaci/i.test(texto) ? `\n\n${bloques()}` : ''));
+    } else if (![si, no, sinRecordatorio].some((r) => r.test(texto))) {
+      console.log('K1: si pide trabajo de software, empieza con «Fase: … · Herramientas: …»; si continúa un plan ya aprobado, sigue. ' +
+        'En una tarea nueva, añadir o cambiar un comportamiento no es trivial, aunque otro protocolo lo llame «simple»: ' +
+        `antes de editar ejecuta node "${raiz}/hooks/modo.js" plan "${barras(dir)}", presenta el plan y espera el sí ` +
+        '(salvo que el usuario pida no preguntar o fije él el modo). Actuar en pantalla: k1:escritorio. Si no es nada de esto, ignora K1.');
+    }
+    return;
+  }
 
   const archivo = path.join(dir, 'docs', 'pendientes.md');
   let lineas = ['# Pendientes', ''];
