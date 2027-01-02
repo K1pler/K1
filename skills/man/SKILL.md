@@ -24,6 +24,8 @@ Escribe lo que quieres, como un mensaje normal. K1 dice en la primera línea la 
 | `aldia` | Al volver al proyecto | Último cambio → tarea actual → pendientes → contexto, diagrama y paquete | Antes de corregir desajustes |
 | `actualizar` | Cambiar K1 | Analizar → viabilidad y sinergia → aplicar → comprobar | Antes de tocar y antes del commit |
 
+Pruebas en dos modos: justo (por defecto, solo lo cambiado y lo que depende de ello) y a fondo (si lo pides, en cambios delicados y antes de desplegar).
+
 La explicación por bloques se elige al aprobar el plan (`sí con explicación` o `sí rápido`).
 
 ## Por fase (todos empiezan por /k1:)

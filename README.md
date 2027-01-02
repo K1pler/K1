@@ -44,6 +44,8 @@ Al actualizar k1, borra la carpeta anterior antes de copiar la nueva.
 
 test-driven-development, systematic-debugging y verification-before-completion son copia de obra/superpowers (MIT). Para cambios: /k1:cambio.
 
+Pruebas en dos modos: justo (por defecto, solo lo cambiado y lo que depende de ello) y a fondo (si lo pides, en cambios delicados y antes de desplegar).
+
 Al aprobar el plan eliges si quieres explicación. Con ella trabaja por bloques, para entre uno y otro y hay un freno de 400 líneas sin commit.
 Diagrama: docs/diagrama/index.html (abrir en el navegador).
 
