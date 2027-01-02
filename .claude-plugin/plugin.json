@@ -1,5 +1,5 @@
 {
   "name": "k1",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "description": "Ciclo de vida del software con fase y herramientas automaticas: cambio minimo, pruebas justas, plan para tareas grandes, diseno de interfaces y mapas de arquitectura."
 }

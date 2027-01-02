@@ -13,9 +13,8 @@ Las instrucciones del usuario y sus CLAUDE.md mandan sobre estas reglas, y estas
 
 ## Pruebas
 - Lógica: prueba antes (k1:test-driven-development); textos, estilos y configuración, no. Código escrito antes que su prueba se rehace como dice la skill; nunca borres código que ya existía.
-- Prueba lo cambiado y, al final, la suite completa una vez (en cambios, también antes).
+- Modo justo: prueba lo cambiado y lo que depende; suite completa solo si tarda <1 min. A fondo (si lo pido, datos, permisos, pagos, despliegue o fallo difícil): suite antes y después. Dilo.
 - Sin benchmarks. No repitas lo que pasó si no has cambiado nada: esa ejecución es la evidencia de k1:verification-before-completion, obligatoria antes de decir que algo funciona.
-- En fallos difíciles de reproducir o cambios arriesgados (migraciones), comprueba todo lo necesario.
 
 ## Al trabajar
 - Además del plan, el diseño y las paradas entre bloques, pregunta solo antes de algo destructivo, difícil de deshacer o ambiguo en algo que cambie el resultado.

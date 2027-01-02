@@ -19,14 +19,15 @@ En modo explicado, marca la tabla en el diagrama temporal (k1:arquitectura): qu�
 Pide un sí si toca datos existentes, permisos, pagos o un contrato que usan terceros. Si no, sigue.
 
 ## 2. Punto de partida
-Ejecuta las pruebas actuales y anota lo que ya fallaba. Si cambia la interfaz, captura antes las pantallas afectadas con k1:probar.
+Según el modo de pruebas de las reglas, ejecuta la suite o solo las pruebas de lo afectado y anota lo que ya fallaba. Si cambia la interfaz, captura antes las pantallas afectadas con k1:probar.
 
 ## 3. Aplicar
 Para la lógica, k1:test-driven-development. Cambio mínimo. En modo explicado y con más de un bloque, ve bloque a bloque (${CLAUDE_PLUGIN_ROOT}/bloques.md).
 
-## 4. Probar, las dos a la vez
-- Lanza la suite en segundo plano.
-- Mientras, recorre con k1:probar (Playwright) los flujos de la tabla, en local o pruebas.
+## 4. Probar, según el modo de las reglas
+- **Justo:** las pruebas de lo cambiado y de lo que depende de ello. Recorre con k1:probar (Playwright) solo los riesgos que una prueba de código no cubra.
+- **A fondo:** lanza la suite en segundo plano y, mientras, recorre con k1:probar los flujos de la tabla.
+- El navegador, siempre en local o pruebas.
 - Si ambas escriben en la misma base de datos o usan la misma cuenta, ejecútalas una detrás de otra para que no se contaminen.
 Cada riesgo de la tabla debe tener al menos una comprobación. Lo que no se pueda probar, dilo.
 
